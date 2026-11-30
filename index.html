@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HESC 靶点物理速查 · 科研试用版</title>
+<style>
+:root{--bg:#0d0d10;--card:#16161c;--card2:#1c1c24;--gold:#c9a961;--gold-dim:#8a7a4a;--text:#e8e6e1;--muted:#8b8b94;--green:#4a9d6e;--red:#c25b5b;--line:#2a2a33}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang SC","SF Pro Display",sans-serif;line-height:1.6;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:48px 24px 64px}
+.hero{text-align:center;margin-bottom:44px}
+.hero .tag{display:inline-block;font-size:11px;letter-spacing:3px;color:var(--gold);border:1px solid var(--gold-dim);padding:5px 16px;border-radius:20px;margin-bottom:18px;text-transform:uppercase}
+.hero h1{font-size:30px;font-weight:600;letter-spacing:1px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--muted);font-size:14px;margin-top:12px;max-width:520px;margin-left:auto;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-bottom:40px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 18px;cursor:pointer;transition:all .25s;position:relative}
+.case:hover{border-color:var(--gold-dim);transform:translateY(-2px);background:var(--card2)}
+.case.active{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.case h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.case .en{font-size:11px;color:var(--muted);margin-bottom:10px}
+.case .badge{font-size:10px;padding:3px 10px;border-radius:10px;letter-spacing:1px}
+.badge.cor{background:rgba(74,157,110,.15);color:var(--green);border:1px solid rgba(74,157,110,.3)}
+.badge.unc{background:rgba(194,91,91,.15);color:var(--red);border:1px solid rgba(194,91,91,.3)}
+.detail{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:32px}
+.detail.show{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.detail h2{font-size:20px;margin-bottom:4px}
+.detail .sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+.phase-card{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.stat{flex:1;min-width:130px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .v{font-size:22px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat .l{font-size:11px;color:var(--muted);margin-top:4px;letter-spacing:.5px}
+.sect{font-size:12px;letter-spacing:2px;color:var(--gold-dim);margin:20px 0 10px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12px;background:var(--card2);border:1px solid var(--line);padding:4px 12px;border-radius:8px;color:var(--text)}
+.risk{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+.risk .g{font-weight:600;min-width:80px;font-family:"SF Mono",monospace;font-size:14px}
+.risk .m{color:var(--muted);font-size:12px;flex:1}
+.risk .k{font-size:10px;padding:2px 8px;border-radius:8px;white-space:nowrap}
+.k.known{background:rgba(201,169,97,.15);color:var(--gold)}
+.k.new{background:rgba(74,157,110,.15);color:var(--green)}
+.finding{background:var(--card2);border-left:3px solid var(--red);border-radius:0 10px 10px 0;padding:14px 16px;margin-bottom:10px}
+.finding b{display:block;margin-bottom:6px;font-size:14px}
+.finding p{font-size:12.5px;color:var(--muted)}
+.note{background:rgba(201,169,97,.06);border:1px solid rgba(201,169,97,.2);border-radius:12px;padding:16px 18px;font-size:13px;margin-top:18px}
+.note b{color:var(--gold)}
+.foot{border-top:1px solid var(--line);padding-top:28px;margin-top:12px;font-size:12px;color:var(--muted)}
+.foot h4{color:var(--text);font-size:13px;margin-bottom:8px}
+.disclaimer{background:var(--card2);border-radius:10px;padding:14px 16px;margin:14px 0;font-size:11.5px;color:var(--muted);border:1px solid var(--line)}
+.contact{margin-top:16px}
+.contact a{color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold-dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="tag">PHM ENGINE · RESEARCH PREVIEW</div>
+    <h1>HESC <em>靶点物理速查</em></h1>
+    <p>把药物-靶点网络映射成一条物理判据：这套网络距离系统性崩溃有多远、哪些节点是潜在隐蔽风险——全部结果来自已运行的公开数据实测。</p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="detail" id="detail"></div>
+
+  <div class="foot">
+    <h4>这套工具能回答什么</h4>
+    <p>对一个药物/靶点网络，给出三类判断：① 网络当前处于「可纠错」还是「不可纠错」相；② 距离相变边界还有多远；③ 哪些节点曲率异常集中、一旦扰动会放大成系统性失效（隐蔽风险）。判定全部在真实公开数据（STRING v12 / OpenTargets）上复算，每份结果带可复算数据链。</p>
+    <div class="disclaimer"><b>免责声明：</b>本页为科研演示，展示的是网络物理性质的确定性计算结果，不构成任何诊断、治疗或用药建议；不涉及患者数据。数据来源均为公开学术数据库。</div>
+    <div class="contact">完整版（任意药物名实时分析 / TCGA生存曲线交叉验证 / 决策级报告）→ <a href="mailto:14788045967@163.com">联系获取</a></div>
+  </div>
+</div>
+<script>
+const DATA = {"乳香": {"en": "Boswellia", "compounds": ["AKBA", "KBA", "β-boswellic acid"], "indications": ["炎症", "关节炎", "哮喘", "IBD"], "network": "202节点/1630边", "hesc": {"d_eff": 12.6693, "eta": 0.6521, "phase": "CORRECTABLE", "distance_to_transition": 0.6693}, "risks": [{"gene": "RELA", "curvature": 0.706, "degree": 169, "known": true}, {"gene": "MYC", "curvature": 0.706, "degree": 9, "known": false}, {"gene": "JAK2", "curvature": 0.706, "degree": 8, "known": false}, {"gene": "BCL2L1", "curvature": 0.706, "degree": 9, "known": false}, {"gene": "CDC42", "curvature": 0.706, "degree": 7, "known": false}]}, "黑种草": {"en": "Nigella sativa", "compounds": ["Thymoquinone", "Thymohydroquinone", "Dithymoquinone"], "indications": ["炎症", "糖尿病", "抗癌", "神经保护"], "network": "200节点/1852边", "hesc": {"d_eff": 13.5851, "eta": 0.6776, "phase": "CORRECTABLE", "distance_to_transition": 1.5851}, "risks": [{"gene": "GPX8", "curvature": 0.71, "degree": 9, "known": false}, {"gene": "RELA", "curvature": 0.71, "degree": 10, "known": false}, {"gene": "MYC", "curvature": 0.71, "degree": 10, "known": false}, {"gene": "JAK2", "curvature": 0.71, "degree": 10, "known": false}, {"gene": "BCL2L1", "curvature": 0.71, "degree": 10, "known": false}]}, "藏红花": {"en": "Crocus sativus", "compounds": ["Crocin", "Crocetin", "Safranal", "Picrocrocin"], "indications": ["抑郁症", "阿尔茨海默", "抗癌", "黄斑变性"], "network": "203节点/1340边", "hesc": {"d_eff": 11.3255, "eta": 0.6109, "phase": "UNCORRECTABLE", "distance_to_transition": -0.6745}, "risks": [{"gene": "RELA", "curvature": 0.698, "degree": 6, "known": false}, {"gene": "MYC", "curvature": 0.698, "degree": 7, "known": false}, {"gene": "CALML4", "curvature": 0.698, "degree": 7, "known": false}, {"gene": "BCL2L1", "curvature": 0.698, "degree": 7, "known": false}, {"gene": "CDC42", "curvature": 0.698, "degree": 7, "known": false}]}, "INB301": {"en": "GDF15×IL-6双抗", "compounds": ["GDF15抗体", "IL-6抗体（双特异性）"], "indications": ["癌症恶病质"], "network": "67节点/532边", "hesc": {"d_eff": 13.2045, "eta": 0.6779, "phase": "UNCORRECTABLE"}, "findings": [{"title": "2. 唯一桥接节点是TP53", "meaning": "GDF15->TP53->IL6 (跳数=2)\n共同邻居=1(TP53)\nTP53度=40(全网络最高之一)", "risk": "高风险：双抗同时干预GDF15+IL6可能干扰TP53介导的\n肿瘤抑制功能。TP53是唯一级联节点，影响放大"}, {"title": "3. GDF15网络极小(4邻居)，IL6网络极大(40邻居)", "meaning": "GDF15度=4 (GFRAL/RET/TGFBR2/TP53)\nIL6度=40 (STAT3/JAK1/JAK2/TNF/IL1B等)", "risk": "非对称风险：抑制IL6的副作用面远大于抑制GDF15\nIL6网络的免疫调节功能广泛，on-target/off-tissue风险高"}, {"title": "4. 因果锥外节点包含关键免疫因子", "meaning": "GDF15锥外: IL1B/IFNG/CASP8/TYK2/LEP\nIL6锥外: CRP/NOS2/IL11/PRKAA1", "risk": "双抗可能无法有效覆盖全部恶病质相关通路\n锥外因子的代偿机制可能导致疗效不足"}, {"title": "5. 临界失效：移除12节点(17.9%)即conn<80%", "meaning": "网络对节点移除较敏感\n17.9%移除即网络断裂", "risk": "如果双抗导致关键hub表达下降，可能触发\n网络级联崩溃——既有治疗作用也有毒性风险"}], "risks": []}, "癌症PPI全景": {"en": "Cancer PPI (STRING v12)", "compounds": ["—"], "indications": ["全癌种蛋白互作网络"], "network": "1155节点/20840边", "hesc": {"d_eff": 2.5897, "eta": 0.1941, "phase": "UNCORRECTABLE"}, "risks": []}};
+const grid = document.getElementById('grid');
+const detail = document.getElementById('detail');
+const badgeCls = p => p==='CORRECTABLE' ? 'cor' : 'unc';
+const badgeTxt = p => p==='CORRECTABLE' ? '可纠错相' : '不可纠错相';
+Object.keys(DATA).forEach(name=>{
+  const d = DATA[name];
+  const el = document.createElement('div');
+  el.className='case';
+  el.innerHTML = `<h3>${name}</h3><div class="en">${d.en}</div><span class="badge ${badgeCls(d.hesc.phase)}">${badgeTxt(d.hesc.phase)}</span>`;
+  el.onclick=()=>show(name, el);
+  grid.appendChild(el);
+});
+function fmt(n){return (Math.round(n*10000)/10000).toString()}
+function show(name, el){
+  document.querySelectorAll('.case').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  const d = DATA[name];
+  const dist = d.hesc.distance_to_transition ?? d.hesc.distance_to_d0;
+  let risks = (d.risks||[]).map(r=>`<div class="risk"><span class="g">${r.gene}</span><span class="m">曲率 ${fmt(r.curvature)} · 度数 ${r.degree}</span><span class="k ${r.known?'known':'new'}">${r.known?'已知靶点':'新风险节点'}</span></div>`).join('');
+  let findings = (d.findings||[]).map(f=>`<div class="finding"><b>${f.title}</b><p>${f.meaning}<br>⚠ ${f.risk}</p></div>`).join('');
+  detail.innerHTML = `
+    <h2>${name} <span style="color:var(--muted);font-size:14px;font-weight:400">${d.en}</span></h2>
+    <div class="sub">${d.network} · ${d.indications.join(' / ')}</div>
+    <div class="phase-card">
+      <div class="stat"><div class="v">${fmt(d.hesc.d_eff)}</div><div class="l">网络有效维度 d_eff</div></div>
+      <div class="stat"><div class="v">12.0</div><div class="l">相变阈值 d₀</div></div>
+      <div class="stat"><div class="v">${fmt((d.hesc.eta||0)*100)}%</div><div class="l">相变裕度 η</div></div>
+      <div class="stat"><div class="v"><span class="badge ${badgeCls(d.hesc.phase)}">${badgeTxt(d.hesc.phase)}</span></div><div class="l">当前相态判定</div></div>
+    </div>
+    ${d.compounds && d.compounds[0]!=='—' ? `<div class="sect">分析对象</div><div class="chips">${d.compounds.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`:''}
+    ${risks?`<div class="sect">隐蔽风险节点 TOP ${d.risks.length}</div>${risks}`:''}
+    ${findings?`<div class="sect">关键发现</div>${findings}`:''}
+    <div class="note"><b>怎么读：</b>${name==='癌症PPI全景'?'真实全癌蛋白互作网络处于深度不可纠错相（d_eff远低于阈值）——意味着任何局部扰动都可能被网络放大，这正是联合用药需要逐对物理评估的原因。':(d.hesc.phase==='CORRECTABLE'?'网络处于可纠错相：扰动可以被吸收，但裕度有限——'+(dist!=null&&dist>=0?'距相变边界 '+fmt(dist)+' 维，接近边界意味着联合用药/高剂量干预需要逐点排查隐蔽节点。':''):'网络处于不可纠错相：任意扰动可能引发系统性失效——建议对所有高风险干预做确定性物理审计后再推进。')}</div>`;
+  detail.classList.add('show');
+  detail.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+</script>
+</body>
+</html>
